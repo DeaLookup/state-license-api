@@ -86,7 +86,6 @@ For most nursing verifications, set `SL_pd=NP` and leave `SL_pd_nursing` out. To
 
 | Code | License type |
 |---|---|
-| `ACNA` | Advanced Certified Nurse Aide |
 | `CNA` | Certified Nurse Assistant |
 | `LPN` | Licensed Practical Nurse |
 | `LM` | Licensed Midwife |
@@ -100,7 +99,7 @@ Availability of each license type varies by state.
 
 ## Responses and result codes
 
-Every response includes a result code, so your system can route the result without parsing the rest of the response. The one exception is the primary source view: when `SL_psView=on`, the response is the state board's own result page as HTML, with no result code.
+Every response includes a result code, so your system can route the result without parsing the rest of the response. The one exception is the primary source view: when `SL_psView=on` and the state board returns a result page, the response is that page as HTML, with no result code. If no page is found or the request has an error, the normal response with its result code is returned instead.
 
 | Code | Meaning | Text response |
 |---|---|---|
@@ -177,11 +176,13 @@ Errors return result code `4` with a message. In JSON output the message is in `
 
 | Message | What to do |
 |---|---|
-| `Invalid login` | Check your API username and password. |
-| `Expired login` | Your API account has expired. Contact [customerservice@dealookup.com](mailto:customerservice@dealookup.com). |
+| `Invalid login.` | Check your API username and password. |
+| `Expired login.` | Your API account has expired. Contact [customerservice@dealookup.com](mailto:customerservice@dealookup.com). |
 | `No state license number entered.` | Include `SL_n`. |
-| `No state entered.` | Include `SL_s`. |
-| `No professional designation entered.` | Include `SL_pd`. |
+| `State or professional designation are missing.` | Include both `SL_s` and `SL_pd`. |
+| `Invalid state.` | Send a valid two-letter state code, for example `CA`. |
+| `Invalid professional designation.` | Send one of the [professional designations](#professional-designations). |
+| `Invalid nursing license type.` | Send one of the [nursing license types](#nursing-license-types), or leave `SL_pd_nursing` out. |
 | `Name cannot be a number.` | Send a last name in `SL_ln`, not a number. |
 | `State License API not available in [state] for professional designation [PD]` | That license type is not supported in that state. |
 | `State website failure, try again.` · `Unable to reach the state database.` · `State website changed or is temporarily down.` · `State license website was slow to respond and timed out. Try again.` | The state board's website is unavailable or slow. Retry later. |

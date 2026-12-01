@@ -42,7 +42,7 @@ paths:
                 SL_pd_nursing:
                   type: string
                   description: Nursing license type, used with SL_pd=NP.
-                  enum: [ACNA, CNA, LPN, LM, RN, APRN_NP, APRN_CNS, APRN_CRNA, APRN_CNM]
+                  enum: [CNA, LPN, LM, RN, APRN_NP, APRN_CNS, APRN_CRNA, APRN_CNM]
                 SL_ln: {type: string, description: Last name in uppercase. Optional and usually not needed. Adds a name check., example: DOE}
                 SL_psView: {type: string, description: Set to "on" to return the state board's own result page as HTML (primary source view)., enum: ["on"]}
                 OutputFormat: {type: string, description: Output format., enum: [JSON, HTMLdisplay], default: HTMLdisplay}
@@ -51,8 +51,9 @@ paths:
           description: >
             Verification result. Result codes - 1 validated, 2 not found, 3 name mismatch, 4 error.
             Text responses begin with the result code followed by "|". Errors, including invalid and
-            expired logins, return code 4 with the message in ErrorDetail. When SL_psView is "on", the
-            response is the state board's own result page as HTML, with no result code.
+            expired logins, return code 4 with the message in ErrorDetail. When SL_psView is "on" and the
+            state board returns a result page, the response is that page as HTML, with no result code;
+            if no page is found or the request has an error, the normal response is returned instead.
           content:
             application/json:
               schema:
